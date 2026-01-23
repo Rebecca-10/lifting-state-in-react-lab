@@ -1,13 +1,17 @@
-// src/components/BurgerStack/BurgerStack.jsx
+import Ingredient from '../Ingredient/Ingredient';
 
-const BurgerStack = ({ ingredients }) => {
+const BurgerStack = ({ ingredients, removeIngredient }) => {
   return (
     <ul>
-      {ingredients.length === 0 && <p>Add ingredients to your burger!</p>}
-      {ingredients.map((item, index) => (
-        <li key={index} style={{ backgroundColor: item.color }}>
-          {item.name}
-        </li>
+      {ingredients.length === 0 && <p>No Ingredients</p>}
+
+      {ingredients.map((ingredient, index) => (
+        <Ingredient
+          key={index}
+          ingredient={ingredient}
+          onClick={() => removeIngredient(index)}
+          buttonLabel="X"
+        />
       ))}
     </ul>
   );

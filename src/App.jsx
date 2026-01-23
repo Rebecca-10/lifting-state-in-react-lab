@@ -1,4 +1,3 @@
-// src/App.jsx
 import { useState } from 'react';
 import './App.css';
 import IngredientList from './components/IngredientList/IngredientList.jsx';
@@ -22,25 +21,31 @@ const App = () => {
     { name: 'Swiss Cheese', color: '#F1E1A8' },
   ];
 
- const [burgerStack, setBurgerStack] = useState([]);
-const addIngredient = (ingredient) => {
+  const [burgerStack, setBurgerStack] = useState([]);
+
+ 
+  const addIngredient = (ingredient) => {
     setBurgerStack([...burgerStack, ingredient]);
+  };
+
+  
+  const removeIngredient = (index) => {
+    setBurgerStack(burgerStack.filter((_, i) => i !== index));
   };
 
   return (
     <main>
       <h1>Burger Stacker</h1>
       <section>
-      
-      
         <IngredientList
           ingredients={availableIngredients}
           addIngredient={addIngredient}
         />
 
-       
-        <BurgerStack ingredients={burgerStack} />
-      
+        <BurgerStack
+          ingredients={burgerStack}
+          removeIngredient={removeIngredient}
+        />
       </section>
     </main>
   );

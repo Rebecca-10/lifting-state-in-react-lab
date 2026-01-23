@@ -1,18 +1,15 @@
-// src/components/IngredientList/IngredientList.jsx
+import Ingredient from '../Ingredient/Ingredient';
 
 const IngredientList = ({ ingredients, addIngredient }) => {
   return (
     <ul>
-      {ingredients.map((item, index) => (
-        <li key={index}>
-          {item.name}
-          <button
-            style={{ backgroundColor: item.color }}
-            onClick={() => addIngredient(item)}
-          >
-            Add
-          </button>
-        </li>
+      {ingredients.map((ingredient, index) => (
+        <Ingredient
+          key={index}
+          ingredient={ingredient}
+          onClick={() => addIngredient(ingredient)}
+          buttonLabel="+"
+        />
       ))}
     </ul>
   );
